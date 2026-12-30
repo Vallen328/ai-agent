@@ -4,7 +4,8 @@ import asyncio
 async def main():
     client = LLMClient()
     messages = [{"role": "user", "content": "What's up"}]
-    await client.chat_completion(messages, False)
-    print("done")
+    async for event in client.chat_completion(messages, True):
+        print(event)
+    print("Done")
 
 asyncio.run(main())
